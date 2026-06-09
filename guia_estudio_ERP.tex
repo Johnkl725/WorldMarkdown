@@ -1,0 +1,1146 @@
+% ============================================================
+%  GUÍA DE ESTUDIO COMPLETA — Planeamiento de Recursos Empresariales
+%  UNMSM · FISI · 2026-I
+%  Compilar con: pdflatex guia_estudio_ERP.tex (×2 para TOC)
+% ============================================================
+\documentclass[11pt,a4paper]{report}
+
+% ── Codificación y idioma ──
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+
+% ── Geometría ──
+\usepackage[margin=2.2cm,top=2.5cm,bottom=2.5cm]{geometry}
+
+% ── Tipografía ──
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ── Colores ──
+\usepackage[dvipsnames,svgnames,table]{xcolor}
+\definecolor{pri}{HTML}{1E3A5F}      % azul oscuro
+\definecolor{sec}{HTML}{2E86C1}      % azul medio
+\definecolor{acc}{HTML}{E74C3C}      % rojo acento
+\definecolor{ok}{HTML}{27AE60}       % verde correcto
+\definecolor{bglight}{HTML}{EBF5FB}  % fondo claro
+\definecolor{bgwarn}{HTML}{FEF9E7}   % fondo amarillo
+\definecolor{bggray}{HTML}{F2F3F4}   % fondo gris
+
+% ── Cajas ──
+\usepackage[most]{tcolorbox}
+\newtcolorbox{concepto}[1][]{
+  colback=bglight, colframe=sec, fonttitle=\bfseries,
+  title=#1, boxrule=0.8pt, arc=3pt, left=6pt, right=6pt
+}
+\newtcolorbox{importante}[1][]{
+  colback=bgwarn, colframe=orange!80!black, fonttitle=\bfseries,
+  title=#1, boxrule=0.8pt, arc=3pt, left=6pt, right=6pt
+}
+\newtcolorbox{respuesta}{
+  colback=ok!8, colframe=ok!70!black, boxrule=0.6pt, arc=2pt,
+  left=5pt, right=5pt, top=3pt, bottom=3pt
+}
+\newtcolorbox{flashcard}[1][]{
+  colback=bggray, colframe=pri, fonttitle=\bfseries\small,
+  title=#1, boxrule=0.5pt, arc=2pt, left=5pt, right=5pt,
+  top=2pt, bottom=2pt
+}
+
+% ── Tablas, listas, misc ──
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{pifont}
+\newcommand{\cmark}{\textcolor{ok}{\ding{51}}}
+\newcommand{\xmark}{\textcolor{acc}{\ding{55}}}
+
+% ── Encabezados y pie ──
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{pri}{\leftmark}}
+\fancyhead[R]{\small\textcolor{pri}{Guía ERP — UNMSM 2026-I}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ── Títulos ──
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{pri}}
+  {\chaptertitlename\ \thechapter}{16pt}{\Huge}
+\titleformat{\section}{\Large\bfseries\color{sec}}{}{0em}{\thesection\quad}
+\titleformat{\subsection}{\large\bfseries\color{pri!80}}{}{0em}{\thesubsection\quad}
+
+% ── Hyperlinks ──
+\usepackage[colorlinks=true,linkcolor=pri,urlcolor=sec]{hyperref}
+
+% ── Documento ──
+\title{
+  \vspace{-1cm}
+  \textcolor{pri}{\rule{\linewidth}{1.5pt}}\\[0.4cm]
+  {\Huge\bfseries Guía de Estudio Completa}\\[0.3cm]
+  {\LARGE Planeamiento de Recursos Empresariales}\\[0.2cm]
+  {\large UNMSM — FISI — Semestre 2026-I}\\[0.3cm]
+  \textcolor{pri}{\rule{\linewidth}{1.5pt}}
+}
+\author{Preparado para el examen de selección múltiple\\
+Docente: Ing. José Luis Galindo Huayllani}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+% ════════════════════════════════════════════════════════════
+\part{Fundamentos Teóricos}
+% ════════════════════════════════════════════════════════════
+
+% ────────────────────────────────────────────────────────────
+\chapter{Sistemas de Información (Cap.\ 1)}
+% ────────────────────────────────────────────────────────────
+
+\section{Definición de Sistema de Información}
+
+\begin{concepto}[Definición clave]
+Un \textbf{Sistema de Información (SI)} es un conjunto de componentes interrelacionados que permiten \textbf{recopilar, procesar, almacenar y distribuir} la información necesaria para apoyar la \textbf{toma de decisiones}, la coordinación y el control en una organización.
+\end{concepto}
+
+\subsection{Actividades fundamentales de un SI}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Entradas:} Datos del cliente, pagos, consultas, etc.
+  \item \textbf{Proceso:} Cálculo de intereses, cálculo de saldo, etc.
+  \item \textbf{Almacenamiento:} Catálogo de clientes, catálogo de productos, etc.
+  \item \textbf{Salidas:} Consulta de stock, reporte de pagos, etc.
+\end{enumerate}
+
+\section{Tipos y Usos de los Sistemas de Información}
+
+\subsection{Sistemas Transaccionales (TPS)}
+\begin{itemize}[leftmargin=1.5em]
+  \item Automatizan \textbf{tareas operativas} de la organización.
+  \item Con frecuencia es el \textbf{primer SI} que se implanta.
+  \item Muestran intensa \textbf{entrada y salida} de información; cálculos simples.
+  \item Son los \textbf{recolectores de información}: cargan grandes bases de datos.
+  \item \textbf{Fáciles de justificar} ante la dirección (beneficios visibles y cuantificables).
+  \item \textbf{Ejemplos:} Facturación, nóminas, cuentas por cobrar/pagar, contabilidad general, inventarios, abastecimientos, control de distribución, producción.
+\end{itemize}
+
+\subsection{Sistemas de Apoyo a las Decisiones}
+\begin{itemize}[leftmargin=1.5em]
+  \item Se introducen \textbf{después} de implantar los TPS más relevantes.
+  \item Sirven a los \textbf{mandos intermedios y alta administración}.
+  \item \textbf{Intensivos en cálculos}; pocas entradas y salidas.
+  \item Justificación económica \textbf{más difícil}.
+\end{itemize}
+
+\begin{concepto}[Clasificación de sistemas de apoyo]
+\begin{description}[leftmargin=1em]
+  \item[DSS] Decision Support Systems — apoyo a decisiones individuales.
+  \item[GDSS] Group Decision Support Systems — decisiones de grupo.
+  \item[EIS] Executive Information Systems — información para ejecutivos.
+  \item[EDSS] Expert Decision Support Systems — sistemas expertos.
+\end{description}
+\end{concepto}
+
+\subsection{Sistemas Estratégicos}
+\begin{itemize}[leftmargin=1.5em]
+  \item Su función principal \textbf{no} es automatizar procesos ni dar información para decisiones (aunque pueden hacerlo).
+  \item Suelen desarrollarse \textbf{in house} y de forma incremental.
+  \item Buscan \textbf{ventajas competitivas} (costos, servicios diferenciados).
+  \item Las ventajas \textbf{no son eternas}: los competidores eventualmente alcanzan las diferencias.
+  \item \textbf{Ejemplos:} CRM, SCM, Comercio Electrónico.
+\end{itemize}
+
+\section{Objetivos Estratégicos de Negocios de los SI}
+
+\begin{importante}[Los 6 objetivos estratégicos — Memorizar]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Excelencia operativa:} mejorar eficiencia para mayor rentabilidad.
+  \item \textbf{Nuevos productos, servicios y modelos de negocio:} Ej. Apple iPod, Netflix.
+  \item \textbf{Buenas relaciones con clientes y proveedores:} clientes regresan $\to$ más ingresos; proveedores ofrecen mejor insumos $\to$ menos costos.
+  \item \textbf{Toma de decisiones mejorada.}
+  \item \textbf{Ventaja competitiva.}
+  \item \textbf{Supervivencia:} planificar objetivos a largo plazo, garantizar flujo de ingresos.
+\end{enumerate}
+\end{importante}
+
+\section{Aplicaciones Empresariales}
+
+\begin{center}
+\begin{tabular}{>{\bfseries}l p{9cm}}
+\toprule
+\textbf{Sistema} & \textbf{Descripción} \\
+\midrule
+ERP & Planificación de Recursos Empresariales — integra todas las áreas. \\
+SCM & Supply Chain Management — gestión de la cadena de suministro. \\
+CRM & Customer Relationship Management — relación con clientes. \\
+KMS & Knowledge Management Systems — gestión del conocimiento. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Definiciones clave de ERP}
+
+\begin{concepto}[Definiciones de ERP — Para el examen]
+\begin{itemize}[leftmargin=1em]
+  \item \textbf{De Geus (1988):} ``La planeación de recursos empresariales es la columna vertebral de los negocios electrónicos, una estructura con vínculos hacia procesamiento de pedidos, administración, control de inventarios, planeación de producción, distribución y finanzas.''
+  \item \textbf{Bureu Veritas (2011):} ``Software que integra todas las facetas del negocio (planificación, manufactura, ventas, finanzas) para que se coordinen y compartan información.''
+  \item \textbf{Monk y Wagner (2013):} ``Sistema que ayuda a administrar los procesos de negocios en forma integrada, almacenando todas las transacciones en una \textbf{base de datos común}.''
+  \item \textbf{Laudon (2012):} ``Suite de módulos de software integrados y una base de datos común que recolecta información de muchas divisiones y departamentos.''
+\end{itemize}
+\end{concepto}
+
+\subsection{Base de datos centralizada del ERP}
+\begin{center}
+\begin{tabular}{>{\bfseries\color{pri}}l p{8.5cm}}
+\toprule
+Área & Datos que maneja \\
+\midrule
+Finanzas y Contabilidad & Efectivo disponible, Cuentas por Cobrar, Crédito de clientes, Ingresos \\
+Ventas y Marketing & Pedidos, Pronósticos de Ventas, Solicitudes de devolución, Cambios en precios \\
+Recursos Humanos & Horas Trabajadas, Costo de Mano de Obra, Habilidades de Trabajo \\
+Manufactura y Producción & Materiales, Programas de Producción, Fechas de envío, Capacidad, Compras \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Impacto Organizacional}
+
+\subsection{Conductores del cambio}
+\begin{multicols}{3}
+\begin{itemize}
+  \item El Cliente
+  \item El Costo
+  \item La Competencia
+  \item La Tecnología
+  \item Los Accionistas
+\end{itemize}
+\end{multicols}
+
+\subsection{Nuevas tendencias}
+\begin{itemize}
+  \item Flexibilidad al cambio
+  \item Política de Empowerment
+  \item Organización basada en procesos
+  \item Evaluación por competencias
+\end{itemize}
+
+\subsection{Niveles gerenciales}
+\begin{center}
+\begin{tabular}{>{\bfseries}l l l}
+\toprule
+Nivel & Tipo & Función \\
+\midrule
+Gerencia Alta & Estratégica & Planeamiento a largo y mediano plazo, toma de decisiones \\
+Gerencia Media & Táctica & Información resumida, control \\
+Gerencia Baja & Operativa & Ejecución de procesos \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ────────────────────────────────────────────────────────────
+\chapter{Áreas Funcionales y sus Interacciones (Cap.\ 2)}
+% ────────────────────────────────────────────────────────────
+
+\section{Las 4 Áreas Funcionales Principales}
+
+\begin{concepto}[Áreas Funcionales de una empresa]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Marketing y Ventas}
+  \item \textbf{Administración de la Cadena de Suministro (SCM)}
+  \item \textbf{Contabilidad y Finanzas}
+  \item \textbf{Recursos Humanos}
+\end{enumerate}
+Cada área intercambia datos con \textbf{todas las demás}. Un ERP las integra mediante una base de datos centralizada.
+\end{concepto}
+
+\subsection{Proceso de negocio}
+\begin{importante}[Definición clave]
+Un \textbf{proceso de negocio} es un conjunto de actividades que toma uno o más tipos de entradas y crea una salida de valor para el cliente. Es un \textbf{conjunto de pasos coordinados} entre ventas, finanzas y producción para completar el pedido de un cliente.
+\end{importante}
+
+\section{Área de Ventas}
+
+\subsection{Funnel vs Pipeline}
+\begin{center}
+\begin{tabular}{>{\bfseries}l p{6cm} p{6cm}}
+\toprule
+ & \textbf{Funnel (Embudo)} & \textbf{Pipeline} \\
+\midrule
+Definición & Viaje \textbf{psicológico} del cliente & Hoja de ruta \textbf{operativa interna} del vendedor \\
+Perspectiva & Del cliente & Del equipo de ventas \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Conceptos clave de Ventas}
+\begin{description}[leftmargin=1em]
+  \item[Stock ATP (Available to Promise):] Procesa dinámicamente el \textbf{inventario físico, pedidos reservados y producción futura} para dar una \textbf{fecha de entrega real}.
+  \item[Sales Operations:] Estandarizar procesos, optimizar herramientas tecnológicas y asegurar la calidad de la información comercial.
+  \item[Ciclo Order-to-Cash (O2C):] Inicia cuando un \textbf{cliente coloca un pedido en firme}.
+  \item[Sinergia Ventas-Finanzas:] Intercambio de datos sobre \textbf{crédito de los clientes} para asegurar ventas a clientes solventes, \textbf{bloqueando pedidos} que superen límites de deuda.
+  \item[Interacción Ventas-RRHH:] Ventas comunica \textbf{requerimientos del puesto e info legal}; RRHH responde con \textbf{necesidades de contratación y personal disponible}.
+\end{description}
+
+\section{Área de SCM / Logística}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{SCM $\leftrightarrow$ Proveedor:} SCM emite órdenes para materias primas y empaques; el proveedor envía materiales con datos de disponibilidad y entrega.
+  \item \textbf{Indicador clave:} Rotación de inventarios.
+  \item \textbf{Principio:} Integración de procesos empresariales (logística-producción).
+  \item \textbf{RFID:} Mejora la \textbf{trazabilidad y precisión} en el control de inventarios.
+  \item \textbf{Planificación de rutas:} Objetivo = mejorar eficiencia operativa y reducir costos de distribución.
+\end{itemize}
+
+\subsection{Caso: Casa Nacional de Moneda (CNM)}
+\begin{concepto}[Datos clave CNM]
+\begin{itemize}
+  \item \textbf{SICNM} = cerebro logístico; aprueba flujos de materiales y gestiona movimientos en almacenes.
+  \item \textbf{Gestión de devoluciones} en CNM = manejo de \textbf{mermas, cospeles defectuosos, cizalla} y residuos metálicos para control y valorización.
+  \item \textbf{KPI principal:} Tasa de Errores de Registro en movimientos de materiales.
+  \item \textbf{Interacción con Finanzas:} A través del Departamento de \textbf{Liquidación y Control}.
+  \item \textbf{Almacenamiento:} Sistema \textbf{mixto} (infraestructura interna + almacenes externos de terceros).
+\end{itemize}
+\end{concepto}
+
+\section{Área de Recursos Humanos}
+
+\begin{description}[leftmargin=1em]
+  \item[Diferencia con otras áreas:] Otras gestionan recursos \textbf{tangibles}; RRHH trabaja con \textbf{personas y sus motivaciones}.
+  \item[Modelo de Dave Ulrich (4 roles):]~
+    \begin{enumerate}
+      \item Socio estratégico
+      \item Agente de cambio
+      \item Experto administrativo
+      \item Defensor de los empleados
+    \end{enumerate}
+  \item[Enfoque Estratégico vs Tradicional:] El estratégico busca la \textbf{alineación con los objetivos estratégicos del negocio}.
+  \item[Gerente de RRHH:] Define la estrategia de gestión del talento alineada a objetivos organizacionales.
+  \item[Hunting (headhunting):] Búsqueda directa de \textbf{talento especializado} para altos cargos o perfiles técnicos difíciles.
+  \item[Fit Cultural:] Medir qué tan alineado está el candidato a los \textbf{valores y cultura} de la empresa.
+  \item[Inducción vs Onboarding:] Inducción = familiarizar aspectos básicos, \textbf{breve}. Onboarding = integración progresiva, \textbf{largo}.
+  \item[Diagnóstico de necesidades de capacitación:] Identificar \textbf{brechas} entre competencias actuales y requeridas.
+  \item[Info RRHH $\to$ Finanzas:] Datos de planilla, costos laborales, presupuesto de personal.
+  \item[RRHH $\leftrightarrow$ Contabilidad:] Requisitos legales, datos de nómina, gastos por beneficios de empleados.
+\end{description}
+
+\begin{importante}[Dato clave para el examen]
+El \textbf{80\%} de la rotación de personal se debe a \textbf{malas decisiones de contratación}.
+\end{importante}
+
+\section{Área de Finanzas}
+
+\begin{description}[leftmargin=1em]
+  \item[Propósito:] Equilibrar de forma inteligente el \textbf{riesgo asumido} por la organización y el \textbf{rendimiento esperado} por los inversores.
+  \item[Nivel Táctico (Jefaturas):] Cumplir normativa, alinear recursos a proyectos, optimizar la caja.
+  \item[Depto.\ Estructuración e Inversiones:] Captación de capital, evaluación de proyectos con \textbf{VAN y TIR}.
+  \item[Gestión de Tesorería:] Asegurar la \textbf{disponibilidad de liquidez} para obligaciones de corto plazo.
+  \item[Cuentas por cobrar:] Un ciclo de cobro excesivo genera \textbf{problemas de liquidez} pese a tener altas ventas.
+  \item[Inventario elevado:] \textbf{Inmoviliza capital de trabajo} y genera costos de almacenamiento y obsolescencia.
+  \item[Cierre del ciclo financiero:] Análisis, reporte de variaciones y \textbf{mejora continua}.
+  \item[Presupuesto:] \textbf{Filtro racional} entre la ambición estratégica y la capacidad económica real.
+  \item[ERP en gestión de riesgos:] Automatiza controles internos, supervisión financiera continua.
+  \item[Finanzas + Marketing:] Modelos basados en \textbf{datos en tiempo real y métricas de retorno (ROI)}.
+\end{description}
+
+\section{Área de Marketing}
+
+\subsection{Modelo de tres niveles del producto (Kotler y Armstrong)}
+\begin{center}
+\begin{tabular}{>{\bfseries}l p{10cm}}
+\toprule
+Nivel & Descripción \\
+\midrule
+Producto básico & Beneficio \textbf{fundamental} que el cliente compra. \\
+Producto real & Atributos \textbf{tangibles}: calidad, características, diseño, marca, empaque. \\
+Producto aumentado & Servicios y beneficios \textbf{adicionales}: garantía, instalación, postventa. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Conceptos clave de Marketing}
+\begin{description}[leftmargin=1em]
+  \item[Módulo Logística e Inventarios (en publicidad):] Coordinación del stock en promoción, material POP, distribución a puntos de venta.
+  \item[8 etapas desarrollo nuevos productos — 5ta etapa ``Análisis del negocio'':] Proyectar ingresos, costos, utilidades, \textbf{punto de equilibrio}, evaluar rentabilidad con finanzas.
+  \item[Embudo de conversión digital:] Alcance $\to$ Interés $\to$ Conversión $\to$ Fidelización.
+  \item[CPM:] Costo Por Mil — cuánto cuesta llegar a cada \textbf{mil personas} del público objetivo.
+  \item[Analistas de mercado vs Especialistas en datos:] Analistas = estudios de campo, tendencias externas. Especialistas = info histórica de compras desde CRM/ERP.
+  \item[Distribución intensiva vs exclusiva:] Intensiva = mayor cantidad de puntos de venta. Exclusiva = pocos distribuidores, estatus y posicionamiento.
+  \item[Estrategia de prestigio (descremado):] Precio \textbf{alto intencional} para reflejar exclusividad y calidad.
+  \item[Análisis de costos internos:] Determina el \textbf{piso mínimo} para no vender a pérdida.
+  \item[Packaging — Función informativa:] Datos técnicos, nutricionales, instrucciones, temas legales.
+  \item[Packaging — Función de marketing:] Atraer al comprador en la tienda, diferenciar la marca.
+\end{description}
+
+\begin{importante}[KPIs de Marketing Digital — Memorizar]
+\begin{description}
+  \item[ROAS:] Retorno de la inversión en publicidad.
+  \item[CAC:] Costo de adquirir un nuevo cliente.
+  \item[Tasa de Conversión:] Porcentaje de usuarios que compran o se registran.
+\end{description}
+\end{importante}
+
+
+% ────────────────────────────────────────────────────────────
+\chapter{Innovación de Procesos (Cap.\ 3, 4 y 5)}
+% ────────────────────────────────────────────────────────────
+
+\section{Introducción a la Innovación (Cap.\ 3)}
+
+\subsection{Tipos de innovación por grado de novedad}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Innovación radical:} Cambio total, nuevo paradigma.
+  \item \textbf{Innovación incremental:} Mejoras graduales sobre lo existente.
+  \item \textbf{Innovación disruptiva:} Crea nuevos mercados, desplaza a incumbentes.
+\end{enumerate}
+
+\subsection{Tipos de innovación por naturaleza}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{De producto:} Nuevos bienes o servicios.
+  \item \textbf{De procesos:} Nuevo o mejorado proceso de producción, distribución o provisión.
+  \item \textbf{Organizacional:} Nuevas prácticas de gestión.
+  \item \textbf{En la comercialización:} Nuevos métodos de marketing.
+\end{enumerate}
+
+\begin{concepto}[Innovación de procesos]
+Introducción de un nuevo o significativamente mejorado proceso de producción, distribución o provisión de un bien o servicio. Incluye:
+\begin{itemize}
+  \item Metodologías ágiles: \textbf{Lean Manufacturing, Just in Time}.
+  \item Nuevas maquinarias o tecnologías, sistemas de calidad.
+  \item Procesos de apoyo (compras, contabilidad, mantenimiento) mediante \textbf{ERP/SAP}.
+\end{itemize}
+\end{concepto}
+
+\subsection{Creatividad, emprendimiento y estrategias}
+\begin{itemize}
+  \item \textbf{Creatividad:} Capacidad inherente a todos los seres humanos; debe ser práctica diaria.
+  \item \textbf{Proceso creativo:} Motivación $\to$ identificar y definir el problema.
+  \item \textbf{Emprendimiento:} Motor fundamental de crecimiento y desarrollo económico.
+  \item \textbf{3 estrategias para generar conocimiento:} Crear propio, comprar en el mercado, colaborar para co-crear.
+  \item \textbf{Gestión de la innovación:} Generación e implementación de prácticas orientadas a objetivos organizacionales.
+\end{itemize}
+
+\section{Entendimiento y Mejora de Procesos (Cap.\ 4)}
+
+\subsection{¿Por qué documentar procesos existentes?}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item No hay modo de migrar a un proceso nuevo sin entender el actual.
+  \item Facilita la comunicación entre participantes.
+  \item Aporta una medida de valor de la innovación propuesta.
+  \item Detectar problemas evita que se repitan en el nuevo proceso.
+\end{enumerate}
+
+\subsection{6 actividades clave para entender procesos existentes}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item Describir el flujo del proceso actual.
+  \item Medir el proceso según los objetivos del proceso nuevo.
+  \item Evaluar el proceso según los atributos del proceso nuevo.
+  \item Identificar problemas o carencias del proceso actual.
+  \item Identificar mejoras a corto plazo.
+  \item Evaluar la organización y TI actuales.
+\end{enumerate}
+
+\subsection{Mejora vs Innovación}
+\begin{center}
+\begin{tabular}{>{\bfseries}l p{5.5cm} p{5.5cm}}
+\toprule
+ & \textbf{Mejora} & \textbf{Innovación} \\
+\midrule
+Plazo & Corto plazo & Largo plazo \\
+Alcance & Arreglar/corregir problemas & Cambio radical del proceso \\
+Enfoque & Incremental & Revolucionario \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Enfoques tradicionales de mejoramiento}
+\begin{center}
+\begin{tabular}{>{\bfseries}l p{4.5cm} p{4.5cm}}
+\toprule
+Enfoque & Objetivo & Fundamento \\
+\midrule
+Costo basado en Actividad & Reducir costos & Contabilidad \\
+Análisis de valor de Procesos & Simplificar proceso, reducir costos y tiempo & Consultoría \\
+Mejora de procesos de Trabajo & Mejorar continuamente en costo, tiempo y calidad & Gestión de Calidad Total (TQM) \\
+Ingeniería de la Información & Construir SI a lo largo del proceso & Análisis de sistemas \\
+Innovación de procesos de trabajo & Usar palancas de cambio para mejorar radicalmente & Sistemas competitivos \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Diseño e implantación del nuevo proceso}
+
+\textbf{Personas clave del equipo:}
+\begin{itemize}
+  \item Jefes de funciones clave con responsabilidad operativa.
+  \item Proveedores de recursos de cambio (TI, RRHH, Finanzas).
+  \item Proveedores y Clientes (internos y externos).
+\end{itemize}
+
+\textbf{Actividades clave:}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Tormenta de ideas:} creatividad, participación de todos, ambiente relajado, definición iterativa.
+  \item \textbf{Evaluar viabilidad:} beneficios, costos, riesgos, plazos.
+  \item \textbf{Prototipo:} simular y probar; múltiples iteraciones.
+  \item \textbf{Migración:} introducción por fases, piloto, o unidad de negocios nueva.
+  \item \textbf{Nuevas estructuras:} responsabilidades por procesos.
+\end{enumerate}
+
+\begin{concepto}[Niveles de diseño de proceso]
+\textbf{Nivel de Procesos} $\to$ \textbf{Nivel de Subprocesos} $\to$ \textbf{Nivel de Actividades}
+
+Definir procesos de forma iterativa, aumentando en detalle en cada nivel sucesivo.
+\end{concepto}
+
+\begin{concepto}[Niveles de prototipos]
+Simulación informática $\to$ Prueba con papeles $\to$ Prototipo desconectado $\to$ Prototipo interconectado $\to$ Prototipo con todos los posibilitadores
+\end{concepto}
+
+\begin{concepto}[Ciclo de innovación de procesos]
+Innovación de procesos de trabajo $\to$ Diseño detallado del proceso $\to$ Construcción del sistema $\to$ Despliegue
+\end{concepto}
+
+
+\section{Implantación de la Innovación con TI (Cap.\ 5)}
+
+\begin{importante}[Concepto central]
+La \textbf{TI es un posibilitador} de la innovación de procesos. Es un vehículo efectivo cuando va unido a un enfoque, posibilitadores y otros factores de implantación.
+\end{importante}
+
+\subsection{5 pasos principales para la innovación de procesos}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item Identificar los procesos que hay que innovar.
+  \item Identificar las posibilidades de cambio.
+  \item Desarrollar la visión del proceso.
+  \item Identificar los procesos actuales.
+  \item Diseñar y prototipar el proceso nuevo.
+\end{enumerate}
+
+\subsection{10 actividades clave facilitadas por TI}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Identificación y selección:} Sistemas para modelar y simular flujos, analizar datos de encuestas.
+  \item \textbf{Posibilitadores:} Bases de datos, servicios de consultoría, programas expertos.
+  \item \textbf{Estrategia y visión:} SI para ejecutivos, almacenamiento a gran escala, reuniones informáticas, tormenta de ideas.
+  \item \textbf{Entendimiento del proceso actual:} Herramientas de documentación gráfica y modelado (rápida, comparativa, modelo analítico, soporta niveles sucesivos).
+  \item \textbf{Diseño del nuevo proceso:} Representación gráfica, flujo materiales/info, simulaciones en directo, identificar cuellos de botella, herramientas CASE.
+  \item \textbf{Prototipo:} Herramientas CASE, lenguajes de muy alto nivel.
+  \item \textbf{Implantación:} Gestión de proyectos, diseño orientado a objetos.
+  \item \textbf{Comunicación continua:} Entregables, prototipos.
+  \item \textbf{Creación de compromiso:} Gestión de proyectos con responsables, tecnologías de comunicación.
+  \item \textbf{Relación procesos-SI:} Objetivos estratégicos $\to$ Objetivos de proceso $\to$ Objetivos de SI.
+\end{enumerate}
+
+
+% ════════════════════════════════════════════════════════════
+\part{Aplicaciones Empresariales ERP}
+% ════════════════════════════════════════════════════════════
+
+% ────────────────────────────────────────────────────────────
+\chapter{Oracle NetSuite}
+% ────────────────────────────────────────────────────────────
+
+\begin{concepto}[Datos esenciales de Oracle NetSuite]
+\begin{itemize}
+  \item \textbf{Arquitectura:} Multi-tenant SaaS (Software como Servicio).
+  \item \textbf{Modelo:} SaaS — sin servidores propios ni licencias perpetuas.
+  \item \textbf{Adquisición:} Oracle adquirió NetSuite en \textbf{2016} por \textasciitilde\$9.3 mil millones.
+  \item \textbf{IA:} \textbf{SuiteGPT} — asistente de lenguaje natural (NetSuite Next).
+\end{itemize}
+\end{concepto}
+
+\subsection{Plataforma SuiteCloud}
+\begin{center}
+\begin{tabular}{>{\bfseries}l p{4cm} p{5.5cm}}
+\toprule
+Herramienta & Tipo & Función \\
+\midrule
+SuiteBuilder & No-Code & Campos, registros, formularios personalizados (MDM) \\
+SuiteFlow & Visual drag-and-drop & Automatizar flujos de aprobación (Order-to-Cash) \\
+SuiteScript & JavaScript & Lógica de negocio compleja, validaciones en tiempo real \\
+SuiteTalk & APIs REST/SOAP & Integración con Business Partners y sistemas externos \\
+SuiteAnalytics & BI & Análisis y reportes \\
+SuiteCommerce & E-commerce & \textbf{Comparte misma BD del ERP} sin sincronización externa \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{NetSuite OneWorld}
+Gestionar múltiples subsidiarias, \textbf{190+ divisas}, idiomas y marcos tributarios localizados desde \textbf{una única instancia} del ERP.
+
+% ────────────────────────────────────────────────────────────
+\chapter{Microsoft Dynamics 365}
+% ────────────────────────────────────────────────────────────
+
+\begin{concepto}[Datos esenciales de Dynamics 365]
+\begin{itemize}
+  \item \textbf{Componente central:} Microsoft \textbf{Dataverse} (Common Data Service) — servicio de datos inteligente y estandarizado.
+  \item \textbf{Ecosistema unificado:} Integra \textbf{CRM y ERP} en una sola solución en la nube.
+  \item \textbf{Lanzamiento:} \textbf{2016} como suite unificada.
+  \item \textbf{IA:} \textbf{Microsoft Copilot} — IA generativa para resumir info y automatizar procesos.
+  \item \textbf{Escalabilidad:} \textbf{Elasticidad} — escala automáticamente recursos según demanda.
+\end{itemize}
+\end{concepto}
+
+\subsection{Módulos clave}
+\begin{center}
+\begin{tabular}{>{\bfseries}l p{9cm}}
+\toprule
+Módulo & Función \\
+\midrule
+Customer Service & Ciclo de vida del cliente, resolución de incidencias, omnicanalidad \\
+Finance & Controlar y analizar información financiera y contable en tiempo real \\
+SCM & Picking y Packing = \textbf{Warehouse Management} \\
+Human Resources & \textbf{Gestión de Planillas}: automatizar sueldos, bonificaciones, boletas \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Power Platform}
+\begin{description}
+  \item[Power Automate:] Automatizar tareas repetitivas, conectar con apps externas mediante \textbf{triggers}.
+  \item[Power Apps:] Crear aplicaciones de negocio.
+  \item[Power BI:] Análisis y visualización de datos.
+  \item[Power Pages:] Portales web.
+\end{description}
+
+% ────────────────────────────────────────────────────────────
+\chapter{Salesforce}
+% ────────────────────────────────────────────────────────────
+
+\begin{concepto}[Datos esenciales de Salesforce]
+\begin{itemize}
+  \item \textbf{Innovación principal:} SaaS mediante \textbf{suscripción mensual}, sin instalaciones locales.
+  \item \textbf{AppExchange:} Primer \textbf{marketplace empresarial en la nube} para apps de terceros.
+  \item \textbf{Arquitectura:} Modelo \textbf{multitenant} — múltiples clientes comparten la misma infraestructura de forma segura y aislada.
+  \item \textbf{Desarrollo:} \textbf{Apex} (lenguaje de programación) + \textbf{Lightning Web Components (LWC)} para interfaces.
+  \item \textbf{IA:} \textbf{Einstein} — analiza datos CRM, predice comportamientos, califica leads, recomienda acciones.
+  \item \textbf{Mercado:} Domina CRM global, usado por \textbf{90\%+} de Fortune 500.
+\end{itemize}
+\end{concepto}
+
+\subsection{Módulos principales}
+\begin{description}
+  \item[Sales Cloud:] Gestión de prospectos/leads, seguimiento de oportunidades, pronósticos de ventas.
+  \item[Service Cloud — Consola Omnicanal:] Centraliza interacciones de múltiples canales (redes sociales, teléfono, correo) en \textbf{una sola pantalla}.
+  \item[Marketing Cloud:] Diseño de Customer Journeys, campañas de email marketing.
+\end{description}
+
+\begin{importante}[Salesforce (CRM) vs ERP — Diferencia fundamental]
+\begin{itemize}
+  \item \textbf{Salesforce = Front-Office:} Gestión de la relación con el cliente (ventas, marketing, servicio).
+  \item \textbf{ERP (SAP, Dynamics) = Back-Office:} Contabilidad, inventarios, finanzas.
+\end{itemize}
+\end{importante}
+
+% ────────────────────────────────────────────────────────────
+\chapter{Oracle Siebel CRM}
+% ────────────────────────────────────────────────────────────
+
+\begin{concepto}[Datos esenciales de Oracle Siebel]
+\begin{itemize}
+  \item \textbf{Fundación:} \textbf{1993} (Siebel Systems).
+  \item \textbf{Función vs ERP:} Centralizar y automatizar la gestión de relaciones con clientes en \textbf{todo su ciclo de vida}.
+  \item \textbf{Arquitectura — Gateway Name Server:} Directorio central de configuración + balanceo de carga.
+  \item \textbf{Módulos principales:} Sales, Marketing, Service, Loyalty (\textbf{NO} Supply Chain).
+  \item \textbf{Siebel Sales — Forecasting:} Visión en tiempo real del rendimiento para detectar tendencias y oportunidades.
+  \item \textbf{Open UI:} HTML5, CSS, JavaScript (eliminó dependencia de ActiveX).
+  \item \textbf{Desventaja vs SaaS moderno:} Curva de aprendizaje elevada, UX menos intuitiva.
+  \item \textbf{Escalabilidad:} Soporta \textbf{miles de usuarios concurrentes} y grandes volúmenes sin degradar rendimiento.
+  \item \textbf{Telecom (Swisscom):} Capa CRM frente al cliente, coordina ventas, provisión y soporte.
+\end{itemize}
+\end{concepto}
+
+% ────────────────────────────────────────────────────────────
+\chapter{SAP S/4HANA}
+% ────────────────────────────────────────────────────────────
+
+\begin{concepto}[Datos esenciales de SAP S/4HANA]
+\begin{itemize}
+  \item \textbf{In-Memory:} Manejo de información directamente en la \textbf{memoria RAM}.
+  \item \textbf{Almacenamiento columnar:} Optimiza analítica empresarial y compresión de datos.
+  \item \textbf{ACDOCA:} \textbf{Diario Universal} que consolida la información financiera en una única fuente de verdad.
+  \item \textbf{SAP Fiori:} Interfaz personalizada \textbf{basada en roles} (Role-based).
+  \item \textbf{Public Edition Cloud:} Modelo \textbf{SaaS puro} con procesos estandarizados e innovación rápida.
+  \item \textbf{Business Partner:} Concepto unificado para deudores y acreedores (obligatorio).
+  \item \textbf{Document Splitting:} Cada línea hereda \textbf{Centro de Beneficio o Segmento} para balances en tiempo real.
+  \item \textbf{MRP Live:} Traslada lógica de cálculo del servidor de aplicaciones \textbf{directamente a la base de datos HANA}.
+  \item \textbf{Greenfield:} Implementación \textbf{desde cero} sin trasladar configuraciones del sistema anterior.
+  \item \textbf{Caso Primax:} Conocer en \textbf{tiempo real} el valor del inventario sin esperar procesos nocturnos.
+\end{itemize}
+\end{concepto}
+
+
+% ════════════════════════════════════════════════════════════
+\part{Banco de Preguntas con Respuestas}
+% ════════════════════════════════════════════════════════════
+
+% ────────────────────────────────────────────────────────────
+\chapter{Balotario: Oracle NetSuite (Grupo 2)}
+% ────────────────────────────────────────────────────────────
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+
+\item ¿Qué tipo de arquitectura nativa en la nube utiliza Oracle NetSuite?
+\begin{enumerate}[label=\Alph*)]
+  \item Arquitectura On-Premise descentralizada.
+  \item \colorbox{ok!20}{\textbf{Arquitectura Multi-tenant SaaS.}} \cmark
+  \item Arquitectura Single-tenant IaaS.
+  \item Arquitectura de Silos Fragmentados.
+  \item Arquitectura de Redes Peer-to-Peer.
+\end{enumerate}
+
+\item ¿Qué herramienta ``No-Code'' se usa para crear campos, registros y formularios personalizados (MDM)?
+\begin{enumerate}[label=\Alph*)]
+  \item SuiteScript
+  \item SuiteTalk
+  \item SuiteFlow
+  \item \colorbox{ok!20}{\textbf{SuiteBuilder}} \cmark
+  \item SuiteCommerce
+\end{enumerate}
+
+\item ¿Cuál es la función principal de SuiteFlow?
+\begin{enumerate}[label=\Alph*)]
+  \item Programar validaciones algorítmicas complejas.
+  \item Conectar con plataformas externas mediante APIs.
+  \item \colorbox{ok!20}{\textbf{Automatizar flujos de aprobación mediante interfaz visual drag-and-drop.}} \cmark
+  \item Procesar datos históricos en el Data Warehouse.
+  \item Consolidar estados financieros en divisas.
+\end{enumerate}
+
+\item ¿Qué lenguaje usa SuiteScript?
+\begin{enumerate}[label=\Alph*)]
+  \item Python \quad B) ABAP \quad C) C\# \quad D) Java
+  \item[\textbf{E)}] \colorbox{ok!20}{\textbf{JavaScript}} \cmark
+\end{enumerate}
+
+\item ¿Qué componente se usa para integrar con Business Partners via APIs REST/SOAP?
+\begin{enumerate}[label=\Alph*)]
+  \item \colorbox{ok!20}{\textbf{SuiteTalk}} \cmark
+  \item SuiteBuilder \quad C) SuiteFlow \quad D) OneWorld \quad E) SuiteAnalytics
+\end{enumerate}
+
+\item ¿Función principal de OneWorld?
+\begin{enumerate}[label=\Alph*)]
+  \item Desarrollar scripts en múltiples lenguajes.
+  \item \colorbox{ok!20}{\textbf{Gestionar múltiples subsidiarias, 190+ divisas, idiomas y marcos tributarios desde una única instancia.}} \cmark
+  \item Conectar tienda e-commerce con inventario.
+  \item Automatizar reportes de BI con IA generativa.
+  \item Proveer un Sandbox de pruebas.
+\end{enumerate}
+
+\item ¿Modelo de distribución de NetSuite?
+\begin{enumerate}[label=\Alph*)]
+  \item On-Premise \quad B) Freeware
+  \item[\textbf{C)}] \colorbox{ok!20}{\textbf{SaaS}} \cmark
+  \item Open Source \quad E) PaaS
+\end{enumerate}
+
+\item ¿Año de adquisición de NetSuite por Oracle?
+\begin{enumerate}[label=\Alph*)]
+  \item 2008 \quad B) 2012 \quad C) 2014
+  \item[\textbf{D)}] \colorbox{ok!20}{\textbf{2016}} \cmark
+  \item 2020
+\end{enumerate}
+
+\item ¿Asistente de lenguaje natural en NetSuite Next?
+\begin{enumerate}[label=\Alph*)]
+  \item SuiteBot \quad B) AI Canvas \quad C) Ask Oracle
+  \item[\textbf{D)}] \colorbox{ok!20}{\textbf{SuiteGPT}} \cmark
+  \item OCI Advisor
+\end{enumerate}
+
+\item ¿Qué distingue a SuiteCommerce de Shopify/Magento?
+\begin{enumerate}[label=\Alph*)]
+  \item Es gratuita.
+  \item \colorbox{ok!20}{\textbf{Comparte la misma base de datos del ERP sin sincronización externa.}} \cmark
+  \item Solo B2B. \quad D) Requiere APIs REST. \quad E) Solo edición Enterprise.
+\end{enumerate}
+
+\end{enumerate}
+
+% ────────────────────────────────────────────────────────────
+\chapter{Balotario: Áreas Funcionales — Ventas (Grupo 2)}
+% ────────────────────────────────────────────────────────────
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+
+\item Diferencia entre Funnel y Pipeline:
+\begin{enumerate}[label=\Alph*)]
+  \item Funnel B2B / Pipeline B2C.
+  \item \colorbox{ok!20}{\textbf{Funnel = viaje psicológico del cliente; Pipeline = hoja de ruta operativa interna del vendedor.}} \cmark
+  \item Pipeline mide rentabilidad / Funnel volumen.
+  \item No hay diferencia. \quad E) Funnel es del ERP / Pipeline del CRM.
+\end{enumerate}
+
+\item Stock ATP:
+\begin{enumerate}[label=\Alph*)]
+  \item Automatizar facturas. \quad B) Registrar pago.
+  \item[\textbf{C)}] \colorbox{ok!20}{\textbf{Procesar inventario físico, pedidos reservados y producción futura para fecha de entrega real.}} \cmark
+  \item Gestionar devoluciones. \quad E) Seguimiento de cuotas.
+\end{enumerate}
+
+\item Sales Operations: \textbf{C)} \colorbox{ok!20}{Estandarizar procesos, optimizar herramientas y calidad de info comercial.} \cmark
+
+\item Inicio del O2C: \textbf{C)} \colorbox{ok!20}{Cuando el cliente coloca un pedido en firme.} \cmark
+
+\item Crédito de clientes (Ventas-Finanzas): \textbf{C)} \colorbox{ok!20}{Asegurar ventas a clientes solventes, bloqueando pedidos que superen límites de deuda.} \cmark
+
+\item Proceso de negocio: \textbf{B)} \colorbox{ok!20}{Proceso de negocio.} \cmark
+
+\item SCM $\leftrightarrow$ Proveedor: \textbf{C)} \colorbox{ok!20}{SCM emite órdenes para materias primas; proveedor envía materiales con datos de disponibilidad.} \cmark
+
+\item RRHH $\leftrightarrow$ Contabilidad (planilla): \textbf{C)} \colorbox{ok!20}{Requisitos legales, datos de nómina y gastos por beneficios.} \cmark
+
+\item Contabilidad después del pedido: \textbf{C)} \colorbox{ok!20}{Verificar crédito, aprobar crédito y generar factura.} \cmark
+
+\item Ventas $\leftrightarrow$ RRHH: \textbf{D)} \colorbox{ok!20}{Ventas comunica requerimientos del puesto; RRHH responde con contratación y personal disponible.} \cmark
+
+\end{enumerate}
+
+% ────────────────────────────────────────────────────────────
+\chapter{Balotario: Microsoft Dynamics 365 (Grupo 4)}
+% ────────────────────────────────────────────────────────────
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item Componente fundamental de la arquitectura: \textbf{B)} \colorbox{ok!20}{Microsoft Dataverse (Common Data Service).} \cmark
+\item Ecosistema unificado porque integra: \textbf{C)} \colorbox{ok!20}{CRM y ERP en una sola solución en la nube.} \cmark
+\item Módulo para resolución de incidencias y omnicanalidad: \textbf{C)} \colorbox{ok!20}{Dynamics 365 Customer Service.} \cmark
+\item Año de lanzamiento como suite unificada: \textbf{D)} \colorbox{ok!20}{2016.} \cmark
+\item Power Platform para automatizar con triggers: \textbf{D)} \colorbox{ok!20}{Power Automate.} \cmark
+\item Objetivo de Dynamics 365 Finance: \textbf{B)} \colorbox{ok!20}{Controlar y analizar info financiera y contable en tiempo real.} \cmark
+\item Picking y Packing es parte de: \textbf{C)} \colorbox{ok!20}{Warehouse Management (gestión de almacenes).} \cmark
+\item Escalabilidad automática: \textbf{B)} \colorbox{ok!20}{Elasticidad.} \cmark
+\item Función en HR para automatizar sueldos y boletas: \textbf{C)} \colorbox{ok!20}{Gestión de Planillas.} \cmark
+\item IA generativa en Dynamics 365: \textbf{C)} \colorbox{ok!20}{Microsoft Copilot.} \cmark
+\end{enumerate}
+
+% ────────────────────────────────────────────────────────────
+\chapter{Balotario: RRHH (Grupo 4)}
+% ────────────────────────────────────────────────────────────
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item Diferencia de RRHH con otras áreas: \textbf{B)} \colorbox{ok!20}{Otras gestionan recursos tangibles; RRHH trabaja con personas y sus motivaciones.} \cmark
+\item 4 roles de Dave Ulrich: \textbf{B)} \colorbox{ok!20}{Socio estratégico, agente de cambio, experto administrativo y defensor de los empleados.} \cmark
+\item Enfoque Estratégico vs Tradicional: \textbf{C)} \colorbox{ok!20}{Alineación con los objetivos estratégicos del negocio.} \cmark
+\item Responsable de estrategia de talento: \textbf{D)} \colorbox{ok!20}{Gerente de Recursos Humanos.} \cmark
+\item Hunting: \textbf{C)} \colorbox{ok!20}{Búsqueda directa de talento especializado para altos cargos.} \cmark
+\item Fit Cultural: \textbf{B)} \colorbox{ok!20}{Medir qué tan alineado está el candidato a valores y cultura de la empresa.} \cmark
+\item Inducción vs Onboarding: \textbf{D)} \colorbox{ok!20}{Inducción = familiarizar aspectos básicos, breve; Onboarding = integración progresiva, largo.} \cmark
+\item Diagnóstico de necesidades de capacitación: \textbf{A)} \colorbox{ok!20}{Identificar brechas entre competencias actuales y requeridas.} \cmark
+\item Info RRHH $\to$ Finanzas: \textbf{B)} \colorbox{ok!20}{Datos de planilla, costos laborales y presupuesto de personal.} \cmark
+\item Rotación por malas contrataciones: \textbf{D)} \colorbox{ok!20}{80\%.} \cmark
+\end{enumerate}
+
+% ────────────────────────────────────────────────────────────
+\chapter{Balotario: Salesforce (Grupo 5)}
+% ────────────────────────────────────────────────────────────
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item Innovación principal de Salesforce: \textbf{C)} \colorbox{ok!20}{SaaS mediante suscripción mensual, sin instalaciones locales.} \cmark
+\item AppExchange: \textbf{C)} \colorbox{ok!20}{Primer marketplace empresarial en la nube para apps de terceros.} \cmark
+\item Problema pre-digital: \textbf{C)} \colorbox{ok!20}{Info fragmentada, dispersa, difícil de analizar en tiempo real.} \cmark
+\item Modelo multitenant: \textbf{B)} \colorbox{ok!20}{Múltiples clientes comparten misma infraestructura de forma segura y aislada.} \cmark
+\item Entorno de desarrollo: \textbf{C)} \colorbox{ok!20}{Apex + Lightning Web Components (LWC).} \cmark
+\item Consola Omnicanal (Service Cloud): \textbf{C)} \colorbox{ok!20}{Centralizar interacciones de múltiples canales en una pantalla.} \cmark
+\item Salesforce vs ERP: \textbf{B)} \colorbox{ok!20}{Salesforce = Front-Office (relación cliente); ERP = Back-Office (contabilidad, inventarios, finanzas).} \cmark
+\item IA de Salesforce: \textbf{D)} \colorbox{ok!20}{Einstein: analiza datos, predice comportamientos, califica leads.} \cmark
+\item Sales Cloud: \textbf{C)} \colorbox{ok!20}{Gestión de prospectos, seguimiento de oportunidades, pronósticos de ventas.} \cmark
+\item Posicionamiento de Salesforce: \textbf{B)} \colorbox{ok!20}{Domina CRM global, usado por 90\%+ de Fortune 500.} \cmark
+\end{enumerate}
+
+% ────────────────────────────────────────────────────────────
+\chapter{Balotario: Marketing (Grupo 5)}
+% ────────────────────────────────────────────────────────────
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item Producto real (Kotler): \textbf{C)} \colorbox{ok!20}{Atributos tangibles: calidad, características, diseño, marca, empaque.} \cmark
+\item Logística e Inventarios en publicidad: \textbf{C)} \colorbox{ok!20}{Coordinación stock en promoción, material POP, distribución.} \cmark
+\item 5ta etapa ``Análisis del negocio'': \textbf{D)} \colorbox{ok!20}{Proyectar ingresos, costos, utilidades, punto de equilibrio, evaluar rentabilidad con finanzas.} \cmark
+\item Embudo de conversión digital: \textbf{B)} \colorbox{ok!20}{Alcance $\to$ Interés $\to$ Conversión $\to$ Fidelización.} \cmark
+\item CPM: \textbf{E)} \colorbox{ok!20}{Costo por cada mil personas del público objetivo.} \cmark
+\item Analistas de mercado vs Especialistas en datos: \textbf{B)} \colorbox{ok!20}{Analistas = campo y tendencias externas; Especialistas = info histórica desde CRM/ERP.} \cmark
+\item Distribución intensiva vs exclusiva: \textbf{B)} \colorbox{ok!20}{Intensiva = máximos puntos de venta; Exclusiva = pocos distribuidores para estatus.} \cmark
+\item Estrategia de prestigio: \textbf{H)} \colorbox{ok!20}{Precio alto intencional para exclusividad; análisis de costos = piso mínimo para no vender a pérdida.} \cmark
+\item Packaging informativa vs marketing: \textbf{B)} \colorbox{ok!20}{Informativa = datos técnicos/legales; Marketing = atraer comprador/diferenciar marca.} \cmark
+\item ROAS, CAC, Tasa de Conversión: \textbf{B)} \colorbox{ok!20}{ROAS = retorno publicidad; CAC = costo adquirir cliente; Tasa = \% que compran.} \cmark
+\end{enumerate}
+
+% ────────────────────────────────────────────────────────────
+\chapter{Balotario: Logística y Oracle Siebel (Grupo 3)}
+% ────────────────────────────────────────────────────────────
+
+\section{Logística}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item Consecuencia de inventario no actualizado en tiempo real: \textbf{B)} \colorbox{ok!20}{Falta de sincronización entre abastecimiento y producción, quiebres de stock.} \cmark
+\item RFID en almacenes: \textbf{C)} \colorbox{ok!20}{Mejorar trazabilidad y precisión en control de inventarios.} \cmark
+\item Inventario excesivo, indicador prioritario: \textbf{A)} \colorbox{ok!20}{Rotación de inventarios.} \cmark
+\item Logística coordina con producción: \textbf{A)} \colorbox{ok!20}{Integración de procesos empresariales.} \cmark
+\item Planificación de rutas: \textbf{B)} \colorbox{ok!20}{Mejorar eficiencia operativa y reducir costos de distribución.} \cmark
+\item Cerebro logístico de CNM: \textbf{C)} \colorbox{ok!20}{SICNM (Sistema Integrado de la CNM).} \cmark
+\item Gestión de devoluciones en CNM: \textbf{D)} \colorbox{ok!20}{Manejo de mermas, cospeles defectuosos, cizalla y residuos metálicos.} \cmark
+\item KPI logístico de CNM: \textbf{D)} \colorbox{ok!20}{Tasa de Errores de Registro en movimientos de materiales.} \cmark
+\item Interacción logística-finanzas en CNM: \textbf{B)} \colorbox{ok!20}{Departamento de Liquidación y Control.} \cmark
+\item Almacenamiento de CNM: \textbf{A)} \colorbox{ok!20}{Sistema mixto: infraestructura interna + almacenes externos de terceros.} \cmark
+\end{enumerate}
+
+\section{Oracle Siebel CRM}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item Año de fundación de Siebel Systems: \textbf{C)} \colorbox{ok!20}{1993.} \cmark
+\item Función vs ERP: \textbf{C)} \colorbox{ok!20}{Centralizar y automatizar gestión de relaciones con clientes en todo su ciclo de vida.} \cmark
+\item Directorio central y balanceo de carga: \textbf{D)} \colorbox{ok!20}{Siebel Gateway Name Server.} \cmark
+\item NO es módulo principal de Siebel: \textbf{D)} \colorbox{ok!20}{Siebel Supply Chain.} \cmark
+\item Forecasting en Siebel Sales: \textbf{C)} \colorbox{ok!20}{Visión en tiempo real del rendimiento para detectar tendencias.} \cmark
+\item Open UI eliminó ActiveX: \textbf{B)} \colorbox{ok!20}{Arquitectura basada en HTML5, CSS y JavaScript.} \cmark
+\item Siebel en telecomunicaciones (Swisscom): \textbf{C)} \colorbox{ok!20}{Capa CRM frente al cliente, coordina ventas, provisión y soporte.} \cmark
+\item Desventaja vs SaaS moderno: \textbf{C)} \colorbox{ok!20}{Curva de aprendizaje elevada y UX menos intuitiva.} \cmark
+\item Escalabilidad empresarial: \textbf{B)} \colorbox{ok!20}{Escalabilidad empresarial (miles de usuarios concurrentes).} \cmark
+\item Escalabilidad en detalle: \textbf{C)} \colorbox{ok!20}{Soporta miles de usuarios concurrentes y grandes volúmenes sin degradar rendimiento.} \cmark
+\end{enumerate}
+
+% ────────────────────────────────────────────────────────────
+\chapter{Balotario: Finanzas y SAP S/4HANA (Grupo 1)}
+% ────────────────────────────────────────────────────────────
+
+\section{Finanzas}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item Gestión financiera equilibra: \textbf{D)} \colorbox{ok!20}{Riesgo asumido y rendimiento esperado por inversores.} \cmark
+\item Nivel Táctico (Jefaturas): \textbf{C)} \colorbox{ok!20}{Cumplir normativa, alinear recursos y optimizar caja.} \cmark
+\item Depto.\ captación de capital (VAN, TIR): \textbf{C)} \colorbox{ok!20}{Estructuración e Inversiones.} \cmark
+\item Gestión de Tesorería: \textbf{B)} \colorbox{ok!20}{Asegurar liquidez de corto plazo.} \cmark
+\item Cuentas por cobrar: \textbf{A)} \colorbox{ok!20}{Ciclo de cobro excesivo $\to$ problemas de liquidez.} \cmark
+\item Inventario elevado: \textbf{B)} \colorbox{ok!20}{Inmoviliza capital de trabajo y costos asociados.} \cmark
+\item Cierre del ciclo: \textbf{A)} \colorbox{ok!20}{Análisis, reporte de variaciones y mejora continua.} \cmark
+\item Filtro racional: \textbf{B)} \colorbox{ok!20}{El Presupuesto.} \cmark
+\item ERP en gestión de riesgos: \textbf{A)} \colorbox{ok!20}{Automatización de controles y supervisión continua.} \cmark
+\item Finanzas + Marketing: \textbf{D)} \colorbox{ok!20}{Datos en tiempo real y métricas de retorno (ROI).} \cmark
+\end{enumerate}
+
+\section{SAP S/4HANA}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item In-Memory: \textbf{B)} \colorbox{ok!20}{Manejo de información directamente en la memoria RAM.} \cmark
+\item Almacenamiento para analítica: \textbf{C)} \colorbox{ok!20}{Almacenamiento columnar.} \cmark
+\item ACDOCA: \textbf{B)} \colorbox{ok!20}{Diario Universal que consolida info financiera en única fuente de verdad.} \cmark
+\item SAP Fiori — principio de diseño: \textbf{C)} \colorbox{ok!20}{Basado en roles (Role-based).} \cmark
+\item Public Edition Cloud: \textbf{A)} \colorbox{ok!20}{Modelo SaaS puro con procesos estandarizados e innovación rápida.} \cmark
+\item Deudores y acreedores: \textbf{B)} \colorbox{ok!20}{Business Partner (Socio de Negocio) obligatorio.} \cmark
+\item Document Splitting: \textbf{D)} \colorbox{ok!20}{Cada línea hereda Centro de Beneficio o Segmento para balances en tiempo real.} \cmark
+\item MRP Live: \textbf{A)} \colorbox{ok!20}{Traslada lógica de cálculo directamente a la base de datos HANA.} \cmark
+\item Greenfield: \textbf{B)} \colorbox{ok!20}{Implementación desde cero sin trasladar configuraciones del sistema anterior.} \cmark
+\item Caso Primax: \textbf{A)} \colorbox{ok!20}{Conocer en tiempo real el valor del inventario sin esperar procesos nocturnos.} \cmark
+\end{enumerate}
+
+
+% ════════════════════════════════════════════════════════════
+\part{Resumen Rápido (Flashcards)}
+% ════════════════════════════════════════════════════════════
+
+\chapter{Datos Clave para Memorizar}
+
+\begin{multicols}{2}
+
+\begin{flashcard}[NetSuite — Arquitectura]
+Multi-tenant SaaS
+\end{flashcard}
+
+\begin{flashcard}[NetSuite — Año adquisición Oracle]
+2016 — \$9.3 mil millones
+\end{flashcard}
+
+\begin{flashcard}[NetSuite — SuiteBuilder]
+No-Code: campos, registros, formularios (MDM)
+\end{flashcard}
+
+\begin{flashcard}[NetSuite — SuiteFlow]
+Drag-and-drop: flujos de aprobación
+\end{flashcard}
+
+\begin{flashcard}[NetSuite — SuiteScript]
+Lenguaje: JavaScript
+\end{flashcard}
+
+\begin{flashcard}[NetSuite — SuiteTalk]
+APIs REST/SOAP: integración externa
+\end{flashcard}
+
+\begin{flashcard}[NetSuite — SuiteGPT]
+Asistente de lenguaje natural (NetSuite Next)
+\end{flashcard}
+
+\begin{flashcard}[NetSuite — OneWorld]
+Múltiples subsidiarias, 190+ divisas, una instancia
+\end{flashcard}
+
+\begin{flashcard}[NetSuite — SuiteCommerce]
+Misma BD del ERP, sin sincronización externa
+\end{flashcard}
+
+\begin{flashcard}[Dynamics 365 — Componente central]
+Microsoft Dataverse (Common Data Service)
+\end{flashcard}
+
+\begin{flashcard}[Dynamics 365 — Lanzamiento]
+2016 como suite unificada CRM + ERP
+\end{flashcard}
+
+\begin{flashcard}[Dynamics 365 — IA]
+Microsoft Copilot
+\end{flashcard}
+
+\begin{flashcard}[Dynamics 365 — Power Automate]
+Automatizar tareas con triggers
+\end{flashcard}
+
+\begin{flashcard}[Dynamics 365 — Escalabilidad]
+Elasticidad (escala automática)
+\end{flashcard}
+
+\begin{flashcard}[Dynamics 365 — HR]
+Gestión de Planillas
+\end{flashcard}
+
+\begin{flashcard}[Dynamics 365 — Picking \& Packing]
+Warehouse Management (SCM)
+\end{flashcard}
+
+\begin{flashcard}[Salesforce — Innovación]
+SaaS por suscripción mensual
+\end{flashcard}
+
+\begin{flashcard}[Salesforce — AppExchange]
+Primer marketplace empresarial en la nube
+\end{flashcard}
+
+\begin{flashcard}[Salesforce — Arquitectura]
+Multitenant
+\end{flashcard}
+
+\begin{flashcard}[Salesforce — Desarrollo]
+Apex + Lightning Web Components (LWC)
+\end{flashcard}
+
+\begin{flashcard}[Salesforce — IA]
+Einstein (predice, califica leads)
+\end{flashcard}
+
+\begin{flashcard}[Salesforce — Mercado]
+90\%+ de Fortune 500
+\end{flashcard}
+
+\begin{flashcard}[Salesforce vs ERP]
+Salesforce = Front-Office (CRM) \\ ERP = Back-Office
+\end{flashcard}
+
+\begin{flashcard}[Siebel — Fundación]
+1993
+\end{flashcard}
+
+\begin{flashcard}[Siebel — Gateway Name Server]
+Directorio central + balanceo de carga
+\end{flashcard}
+
+\begin{flashcard}[Siebel — Open UI]
+HTML5, CSS, JavaScript (sin ActiveX)
+\end{flashcard}
+
+\begin{flashcard}[Siebel — NO tiene módulo]
+Supply Chain
+\end{flashcard}
+
+\begin{flashcard}[SAP HANA — Innovación técnica]
+In-Memory (procesamiento en RAM)
+\end{flashcard}
+
+\begin{flashcard}[SAP HANA — Almacenamiento]
+Columnar (optimiza analítica)
+\end{flashcard}
+
+\begin{flashcard}[SAP — ACDOCA]
+Diario Universal (única fuente de verdad financiera)
+\end{flashcard}
+
+\begin{flashcard}[SAP Fiori — Principio clave]
+Basado en roles (Role-based)
+\end{flashcard}
+
+\begin{flashcard}[SAP — Business Partner]
+Unifica deudores y acreedores (obligatorio)
+\end{flashcard}
+
+\begin{flashcard}[SAP — MRP Live]
+Lógica de cálculo en base de datos HANA
+\end{flashcard}
+
+\begin{flashcard}[SAP — Greenfield]
+Implementación desde cero (clean slate)
+\end{flashcard}
+
+\begin{flashcard}[Funnel vs Pipeline]
+Funnel = viaje psicológico del cliente \\ Pipeline = hoja de ruta del vendedor
+\end{flashcard}
+
+\begin{flashcard}[Stock ATP]
+Inventario + reservas + producción futura = fecha real
+\end{flashcard}
+
+\begin{flashcard}[O2C inicia cuando...]
+El cliente coloca un pedido en firme
+\end{flashcard}
+
+\begin{flashcard}[Dave Ulrich — 4 roles RRHH]
+Socio estratégico, Agente de cambio, Experto administrativo, Defensor de empleados
+\end{flashcard}
+
+\begin{flashcard}[Rotación de personal]
+80\% por malas contrataciones
+\end{flashcard}
+
+\begin{flashcard}[Inducción vs Onboarding]
+Inducción = breve, aspectos básicos \\ Onboarding = largo, integración progresiva
+\end{flashcard}
+
+\begin{flashcard}[Presupuesto es...]
+Filtro racional entre ambición y capacidad económica
+\end{flashcard}
+
+\begin{flashcard}[CPM]
+Costo Por Mil personas del público objetivo
+\end{flashcard}
+
+\begin{flashcard}[ROAS / CAC / Tasa de Conversión]
+ROAS = retorno en publicidad \\ CAC = costo adquirir cliente \\ Tasa = \% que compran
+\end{flashcard}
+
+\begin{flashcard}[CNM — SICNM]
+Cerebro logístico de la Casa Nacional de Moneda
+\end{flashcard}
+
+\begin{flashcard}[CNM — Devoluciones]
+Mermas, cospeles defectuosos, cizalla, residuos
+\end{flashcard}
+
+\begin{flashcard}[5 pasos innovación de procesos]
+1. Identificar procesos \\ 2. Posibilidades de cambio \\ 3. Visión del proceso \\ 4. Procesos actuales \\ 5. Diseñar y prototipar
+\end{flashcard}
+
+\begin{flashcard}[TI es un...]
+Posibilitador de la innovación de procesos
+\end{flashcard}
+
+\begin{flashcard}[Mejora vs Innovación]
+Mejora = corto plazo, incremental \\ Innovación = largo plazo, radical
+\end{flashcard}
+
+\end{multicols}
+
+\vfill
+\begin{center}
+\textcolor{pri}{\rule{0.6\linewidth}{1pt}}\\[0.3cm]
+{\large\textit{¡Éxito en tu examen!}}\\[0.2cm]
+\textcolor{pri}{\rule{0.6\linewidth}{1pt}}
+\end{center}
+
+\end{document}
